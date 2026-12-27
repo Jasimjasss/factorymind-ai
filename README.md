@@ -27,9 +27,40 @@ maintenance questions from the machine manual using RAG
 - **RAG manual assistant** (`src/rag.py`) — retrieves the relevant
   manual section for a question and answers with its source. Works
   locally without any API key.
-- **Dashboard** (`app.py`) — Streamlit app with a risk checker,
-  factory overview chart, and manual chat.
-- **Tests** (`tests/`) — unit tests for risk scoring and RAG retrieval.
+- **Professional dashboard** (`app.py`) — Streamlit app with KPI cards,
+  alerts panel, colour risk gauge with reasons and checklist, sensor
+  trend chart, factory overview table and chart, model performance
+  metrics, RAG manual chat with suggested questions, and a downloadable
+  maintenance report (CSV).
+- **Report builder** (`src/report.py`) — turns assessed machines into a
+  CSV maintenance report.
+- **Tests** (`tests/`) — unit tests for risk scoring, RAG retrieval,
+  and the report builder.
+
+## Model results (synthetic data, actual measured run)
+
+| Metric | Score |
+|---|---|
+| Accuracy | 0.835 |
+| Precision | 0.737 |
+| Recall | 0.631 |
+| F1-score | 0.680 |
+| ROC-AUC | 0.897 |
+
+Vibration was the most important feature (0.387), followed by runtime,
+temperature, and pressure.
+
+## Run locally (VS Code, Mac)
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Run again later: `source .venv/bin/activate`, then `streamlit run app.py`.
+Stop the dashboard with Ctrl + C.
 
 ## Run locally (VS Code, Windows)
 
@@ -59,6 +90,7 @@ factorymind-ai/
   app.py                  Streamlit dashboard
   src/risk.py             Risk scoring with explanations
   src/rag.py              Manual retrieval (RAG)
+  src/report.py           CSV maintenance report builder
   src/train_model.py      Random Forest training and metrics
   data/sensor_sample.csv  Sample machine sensor data
   data/manual.md          Sample maintenance manual

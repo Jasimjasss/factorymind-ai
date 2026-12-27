@@ -2,6 +2,7 @@ import unittest
 from pathlib import Path
 
 from src.rag import answer
+from src.report import build_report
 from src.risk import SensorReading, assess
 
 MANUAL = Path(__file__).parent.parent / "data" / "manual.md"
@@ -28,6 +29,14 @@ class RagTest(unittest.TestCase):
     def test_unknown_question_says_not_found(self):
         reply = answer("What is the cafeteria menu today?", MANUAL)
         self.assertIsNone(reply["source"])
+
+
+class ReportTest(unittest.TestCase):
+    def test_report_has_header_and_machine_row(self):
+        report = build_report([assess(SensorReading("M-07", 98, 9.5, 12.5, 8500))])
+        self.assertIn("machine_id,risk_score,risk_level", report)
+        self.assertIn("M-07", report)
+        self.assertIn("HIGH", report)
 
 
 if __name__ == "__main__":
